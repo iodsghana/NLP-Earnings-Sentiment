@@ -1,0 +1,49 @@
+{
+  "trained_at": "2026-06-02T12:46:38.795673+00:00",
+  "sha256": "80f5325f47c4ce70e35258669aa3c31a3c8c3015e88f9cdb00994e0b2d4f4887",
+  "dataset": "Financial PhraseBank",
+  "dataset_config": "sentences_allagree",
+  "source_url": "https://huggingface.co/datasets/takala/financial_phrasebank",
+  "n_rows": 2264,
+  "train_rows": 1448,
+  "validation_rows": 363,
+  "test_rows": 453,
+  "metrics": {
+    "validation_accuracy": 0.9091,
+    "test_accuracy": 0.9051,
+    "test_macro_f1": 0.8717
+  },
+  "classification_report": {
+    "negative": {
+      "precision": 0.8360655737704918,
+      "recall": 0.8360655737704918,
+      "f1-score": 0.8360655737704918,
+      "support": 61.0
+    },
+    "neutral": {
+      "precision": 0.9401408450704225,
+      "recall": 0.960431654676259,
+      "f1-score": 0.9501779359430605,
+      "support": 278.0
+    },
+    "positive": {
+      "precision": 0.8518518518518519,
+      "recall": 0.8070175438596491,
+      "f1-score": 0.8288288288288288,
+      "support": 114.0
+    },
+    "accuracy": 0.9050772626931567,
+    "macro avg": {
+      "precision": 0.8760194235642554,
+      "recall": 0.8678382574354666,
+      "f1-score": 0.8716907795141271,
+      "support": 453.0
+    },
+    "weighted avg": {
+      "precision": 0.9039078720545001,
+      "recall": 0.9050772626931567,
+      "f1-score": 0.9042736262222015,
+      "support": 453.0
+    }
+  }
+}

@@ -1,0 +1,37 @@
+name: CI - NLP Earnings Sentiment
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  train-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download real dataset
+        run: python src/download_data.py
+
+      - name: Train model
+        run: python src/train.py
+
+      - name: Test
+        run: pytest tests/ -q
+
+      - name: Compile source
+        run: python -m py_compile src/download_data.py src/train.py src/predict.py api/app.py
+
+      - name: Build Docker image
+        run: docker build -t nlp-earnings-sentiment:ci .
